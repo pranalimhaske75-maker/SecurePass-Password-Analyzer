@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePass | Password Security Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="shield">◆</span> SecurePass</div>
+    <span class="tag">PASSWORD SECURITY ANALYZER</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">PERSONAL SECURITY CHECK</div>
+      <h1>Build stronger <span>password habits.</span></h1>
+      <p>Check password length, character variety, and common patterns with a simple local analyzer.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Analyze a password</h2>
+      <p class="muted">For a classroom demo, enter a made-up sample password — never your real password.</p>
+      <form method="POST" autocomplete="off">
+        <label for="password">Sample password</label>
+        <div class="input-row">
+          <input id="password" name="password" type="password" placeholder="Enter a sample password" required>
+          <button class="show-btn" type="button" id="toggle">Show</button>
+        </div>
+        <button class="analyze-btn" type="submit">Analyze password <span>→</span></button>
+      </form>
+      <div class="privacy"><span>●</span> Demo runs locally. The app does not save or transmit passwords.</div>
+    </section>
+
+    {% if result %}
+    <section class="results">
+      <div class="result-head">
+        <div>
+          <div class="eyebrow">ANALYSIS RESULT</div>
+          <h2>Password assessment</h2>
+        </div>
+        <div class="level {{ result.level|lower|replace(' ', '-') }}">{{ result.level }}</div>
+      </div>
+      <div class="scoreline">
+        <div class="score">{{ result.score }}<small>/5</small></div>
+        <div class="score-copy">Security criteria met<br><span>Based on five basic checks</span></div>
+      </div>
+      <div class="checks">
+        {% for label, passed in result.checks.items() %}
+        <div class="check"><span class="{{ 'yes' if passed else 'no' }}">{{ '✓' if passed else '○' }}</span>{{ label }}</div>
+        {% endfor %}
+      </div>
+      <div class="two-col">
+        <div class="subpanel">
+          <h3>Observations</h3>
+          {% for item in result.warnings %}<p class="bullet">• {{ item }}</p>{% endfor %}
+        </div>
+        <div class="subpanel">
+          <h3>Suggestions</h3>
+          {% for item in result.suggestions %}<p class="bullet">• {{ item }}</p>{% endfor %}
+        </div>
+      </div>
+      <p class="disclaimer">Note: This is an educational checker, not a guarantee that a password is secure or absent from data breaches.</p>
+    </section>
+    {% endif %}
+
+    <section class="tips">
+      <h2>Good password practices</h2>
+      <div class="tip-grid">
+        <article><b>01</b><h3>Use long passphrases</h3><p>Choose a long, memorable combination of unrelated words.</p></article>
+        <article><b>02</b><h3>Keep passwords unique</h3><p>Do not reuse the same password across different accounts.</p></article>
+        <article><b>03</b><h3>Use a password manager</h3><p>A reputable manager can help create and store unique passwords.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>SecurePass · TYBSc Computer Science educational project</footer>
+  <script>
+    const input = document.getElementById("password");
+    const toggle = document.getElementById("toggle");
+    toggle.addEventListener("click", () => {
+      const showing = input.type === "text";
+      input.type = showing ? "password" : "text";
+      toggle.textContent = showing ? "Show" : "Hide";
+    });
+  </script>
+</body>
+</html>
